@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>精神分析．防衛機轉｜讀書會簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e4;
+  --paper2:#efe6d0;
+  --card:#fffdf7;
+  --ink:#2a241c;
+  --inkfaint:#6b6252;
+  --deep:#1f4a4a;
+  --deep-d:#123030;
+  --rust:#c1652f;
+  --rust-d:#9c4c22;
+  --line:#ddd2b4;
+  --good:#3f7d5c;
+  --bad:#b5524a;
+  --gA:#1f4a4a;
+  --gB:#c1652f;
+  --gC:#6b5b95;
+  --gD:#3f7d5c;
+  --gE:#b08a3e;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;background:var(--deep-d);}
+body{
+  font-family:"Noto Sans TC","PingFang TC",sans-serif;
+  color:var(--ink);
+  overflow:hidden;
+}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Noto Sans TC",serif;}
+::selection{background:var(--rust);color:#fff;}
+
+#bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--rust),var(--gE));z-index:50;transition:width .35s ease;width:3.33%;}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:50px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;z-index:40;pointer-events:none;
+}
+.topbar > *{pointer-events:auto;}
+.tbtn{
+  background:rgba(255,253,247,.92);border:1px solid var(--line);color:var(--deep);
+  font-family:"Noto Sans TC",sans-serif;font-size:.8rem;font-weight:700;
+  padding:7px 12px;border-radius:8px;cursor:pointer;letter-spacing:.02em;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.tbtn:hover{background:#fff;}
+#pagecount{
+  background:rgba(255,253,247,.92);border:1px solid var(--line);
+  padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:700;color:var(--deep);
+  font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+
+#secnav{
+  position:fixed;right:10px;top:50%;transform:translateY(-50%);
+  z-index:40;display:flex;flex-direction:column;gap:10px;
+}
+#secnav button{
+  width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,253,247,.6);
+  background:transparent;cursor:pointer;padding:0;position:relative;
+}
+#secnav button.active{background:var(--rust);border-color:var(--rust);}
+#secnav button .lbl{
+  position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  background:var(--deep-d);color:#f6f1e4;font-size:.72rem;padding:4px 9px;border-radius:6px;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;
+  font-weight:700;
+}
+#secnav button:hover .lbl{opacity:1;}
+
+#deck{position:absolute;inset:0;top:0;background:var(--paper);
+  background-image:
+    linear-gradient(rgba(31,74,74,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(31,74,74,.035) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.slide{
+  position:absolute;inset:0;
+  display:flex;justify-content:center;
+  opacity:0;pointer-events:none;transform:translateX(24px);
+  transition:opacity .38s ease, transform .38s ease;
+}
+.slide.active{opacity:1;pointer-events:auto;transform:none;}
+.slide-inner{
+  width:100%;max-width:980px;margin:0 auto;
+  padding:78px 34px 90px;overflow-y:auto;height:100%;
+}
+.kicker{
+  font-size:.76rem;font-weight:700;letter-spacing:.08em;color:var(--rust-d);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.slide-title{font-size:1.9rem;font-weight:900;color:var(--deep);margin:0 0 18px;line-height:1.3;}
+.slide-title .en{font-size:1rem;font-weight:500;color:var(--inkfaint);margin-left:8px;}
+.lead{font-size:1.02rem;line-height:1.9;color:var(--ink);}
+.center-slide{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%;}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;box-shadow:0 3px 10px rgba(31,74,74,.06);margin-bottom:16px;
+}
+.card p{margin:0;line-height:1.9;font-size:.98rem;}
+.card p + p{margin-top:10px;}
+.def-card{border-left:5px solid var(--deep);}
+.note-example{
+  background:#fbf3e2;border:1px dashed var(--rust);border-radius:12px;
+  padding:14px 18px;margin-bottom:16px;
+}
+.note-example .tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--rust-d);
+  background:#fff;border:1px solid var(--rust);border-radius:6px;padding:2px 8px;margin-bottom:6px;}
+.note-example p{margin:0;font-size:.92rem;line-height:1.75;color:var(--ink);}
+
+.dialogue-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+@media (max-width:840px){.dialogue-grid{grid-template-columns:1fr;}}
+.dia-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+.dia-teacher{border-top:4px solid var(--gA);}
+.dia-original{border-top:4px solid var(--rust);}
+.dia-tag{font-size:.74rem;font-weight:700;color:#fff;display:inline-block;padding:3px 10px;border-radius:20px;margin-bottom:8px;}
+.dia-teacher .dia-tag{background:var(--gA);}
+.dia-original .dia-tag{background:var(--rust);}
+.dia-scene{font-size:.8rem;color:var(--inkfaint);margin-bottom:10px;line-height:1.6;}
+.msg{
+  background:#f0ece0;border-radius:12px 12px 12px 4px;
+  padding:8px 12px;margin-bottom:7px;font-size:.88rem;line-height:1.65;
+}
+.msg .who{display:block;font-size:.68rem;font-weight:700;color:var(--inkfaint);margin-bottom:2px;letter-spacing:.03em;}
+.msg.me{background:#e4efe9;border-radius:12px 12px 4px 12px;margin-left:14%;}
+.msg.me .who{color:var(--good);}
+
+.quiz-box{
+  background:#fffaf0;border:1.5px solid var(--deep);border-radius:14px;padding:16px 18px;margin-top:6px;
+}
+.quiz-box .qz-tag{font-size:.72rem;font-weight:700;color:#fff;background:var(--deep);border-radius:20px;padding:3px 10px;display:inline-block;margin-bottom:8px;}
+.quiz-box .qz-q{font-size:.94rem;font-weight:700;margin-bottom:10px;line-height:1.7;}
+.qz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{
+  text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;
+  padding:9px 13px;font-size:.88rem;font-family:inherit;cursor:pointer;color:var(--ink);
+  transition:border-color .15s;
+}
+.quiz-opt:hover{border-color:var(--deep);}
+.quiz-box.answered .quiz-opt{cursor:default;}
+.quiz-opt.good{border-color:var(--good);background:#eaf5ef;font-weight:700;}
+.quiz-opt.bad{border-color:var(--bad);background:#fbebe9;}
+.quiz-opt.shake{animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.quiz-fb{margin-top:10px;font-size:.86rem;line-height:1.7;padding:9px 12px;border-radius:9px;display:none;}
+.quiz-fb.show{display:block;}
+.quiz-fb.good{background:#eaf5ef;color:var(--good);}
+.quiz-fb.bad{background:#fbebe9;color:var(--bad-d,#8a3a2f);}
+
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+.pill{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:.82rem;font-weight:700;color:var(--deep);}
+
+.outline-list{list-style:none;margin:0;padding:0;}
+.outline-sec{font-size:.74rem;font-weight:700;color:var(--rust-d);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 6px;}
+.outline-sec:first-child{margin-top:0;}
+.outline-item{
+  display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;cursor:pointer;
+}
+.outline-item:hover{background:#f0ece0;}
+.outline-item .num{font-size:.76rem;color:var(--inkfaint);width:26px;flex:none;font-variant-numeric:tabular-nums;}
+.outline-item .ttl{font-size:.92rem;}
+
+#outlinePanel{
+  position:fixed;inset:0;z-index:60;background:rgba(18,48,48,.55);
+  display:none;align-items:flex-start;justify-content:flex-start;
+}
+#outlinePanel.open{display:flex;}
+.outline-box{
+  width:min(360px,88vw);height:100%;background:var(--paper2);padding:70px 20px 30px;overflow-y:auto;
+  box-shadow:6px 0 24px rgba(0,0,0,.25);
+}
+
+.navarrows{position:fixed;bottom:16px;right:16px;z-index:40;display:flex;gap:10px;}
+.arrow-btn{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,253,247,.94);font-size:1.2rem;color:var(--deep);cursor:pointer;
+  box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+.arrow-btn:disabled{opacity:.35;cursor:default;}
+
+.mm-wrap{display:flex;flex-direction:column;align-items:center;}
+.mm-node{cursor:pointer;}
+.mm-node circle{transition:r .15s;}
+.mm-node:hover circle{filter:brightness(1.08);}
+.mm-node text{font-family:"Noto Sans TC",sans-serif;font-weight:700;pointer-events:none;}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px;}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--ink);}
+.legend-dot{width:12px;height:12px;border-radius:50%;flex:none;}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:.9rem;}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.7;}
+table.cmp th{background:var(--deep);color:#fff;font-weight:700;}
+table.cmp tr:nth-child(even) td{background:#fbf6ea;}
+
+details.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 16px;margin-bottom:10px;}
+details.qa summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:.92rem;list-style:none;position:relative;padding-right:26px;}
+details.qa summary::-webkit-details-marker{display:none;}
+details.qa summary::after{content:"+";position:absolute;right:0;top:10px;font-size:1.2rem;color:var(--rust);transition:transform .2s;}
+details.qa[open] summary::after{transform:rotate(45deg);}
+details.qa .qa-body{padding-bottom:14px;font-size:.88rem;line-height:1.75;color:var(--deep);}
+details.qa .qa-scene{font-size:.8rem;color:var(--inkfaint);margin-bottom:6px;}
+details.qa .qa-ans{background:#eaf5ef;border-left:4px solid var(--good);padding:8px 12px;border-radius:0 8px 8px 0;margin-top:6px;font-weight:700;color:var(--good);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:780px){.grid2{grid-template-columns:1fr;}}
+
+.cheat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media (max-width:780px){.cheat-grid{grid-template-columns:repeat(2,1fr);}}
+.cheat-item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:10px;padding:10px 12px;}
+.cheat-item b{display:block;font-size:.92rem;color:var(--deep);margin-bottom:3px;}
+.cheat-item span{font-size:.78rem;color:var(--inkfaint);line-height:1.6;}
+
+.cover .big{font-size:2.6rem;font-weight:900;color:var(--deep);line-height:1.25;}
+.cover .sub{font-size:1.1rem;color:var(--rust-d);font-weight:700;margin-top:10px;}
+.cover .meta{margin-top:26px;font-size:.86rem;color:var(--inkfaint);}
+.startbtn{
+  margin-top:36px;background:var(--deep);color:#fff;border:none;padding:14px 34px;border-radius:30px;
+  font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(31,74,74,.3);
+}
+.startbtn:hover{background:var(--deep-d);}
+
+.q2-progress{font-size:.8rem;color:var(--inkfaint);font-weight:700;margin-bottom:8px;}
+#q2-result{display:none;text-align:center;padding:30px 10px;}
+#q2-result.show{display:block;}
+#q2-result .score{font-size:2.4rem;font-weight:900;color:var(--deep);}
+.restart-btn{margin-top:16px;background:var(--rust);color:#fff;border:none;padding:10px 22px;border-radius:24px;font-weight:700;cursor:pointer;}
+
+@media (max-width:600px){
+  .slide-title{font-size:1.4rem;}
+  .slide-inner{padding:66px 18px 80px;}
+  .cover .big{font-size:1.7rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<div class="topbar">
+  <button class="tbtn" id="outlineBtn">☰ 大綱</button>
+  <div id="pagecount">1 / 30</div>
+</div>
+<nav id="secnav"></nav>
+
+<main id="deck">
+
+<!-- 0 封面 -->
+<section class="slide" data-title="封面">
+  <div class="slide-inner center-slide cover">
+    <div class="kicker">諮商心理所讀書會．精神分析單元</div>
+    <div class="big serif">防衛機轉<br>Defense Mechanisms</div>
+    <div class="sub">給碩一同學的諮商室導覽</div>
+    <div class="meta">內容整理自《輔導原理》(p.22-25) 與 Corey《諮商與心理治療的理論與實務》第四章 (p.68, 73-85)　･　2026.08.04</div>
+    <button class="startbtn" onclick="goTo(1)">開始學習 →</button>
+  </div>
+</section>
+
+<!-- 1 大綱 -->
+<section class="slide" data-title="大綱與學習地圖">
+  <div class="slide-inner">
+    <div class="kicker">學習地圖</div>
+    <h2 class="slide-title">今天我們會走過這幾段路</h2>
+    <p class="lead">從「為什麼需要防衛」開始，認識12種防衛機轉的定義與諮商室裡的樣子，接著進入治療歷程與技術，最後用考點整理與互動測驗做收尾。</p>
+    <ul class="outline-list" style="margin-top:20px;">
+      <li class="outline-item" onclick="goTo(2)"><span class="num">01</span><span class="ttl serif" style="font-weight:700;">開場｜焦慮與防衛機轉總論、心智圖總覽</span></li>
+      <li class="outline-item" onclick="goTo(4)"><span class="num">02</span><span class="ttl serif" style="font-weight:700;">十二種防衛機轉｜定義、筆記例子、諮商室對話、隨堂選擇題</span></li>
+      <li class="outline-item" onclick="goTo(16)"><span class="num">03</span><span class="ttl serif" style="font-weight:700;">治療歷程與治療關係｜目標、角色、移情與反移情</span></li>
+      <li class="outline-item" onclick="goTo(20)"><span class="num">04</span><span class="ttl serif" style="font-weight:700;">治療技術與抗拒｜自由聯想、詮釋、夢的解析、抗拒分析</span></li>
+      <li class="outline-item" onclick="goTo(23)"><span class="num">05</span><span class="ttl serif" style="font-weight:700;">精神分析評價｜優點與限制</span></li>
+      <li class="outline-item" onclick="goTo(25)"><span class="num">06</span><span class="ttl serif" style="font-weight:700;">複習與總結｜易混淆比較、綜合測驗、個案演練、重點回顧</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 焦慮與防衛總論 -->
+<section class="slide" data-title="焦慮與防衛機轉總論">
+  <div class="slide-inner">
+    <div class="kicker">概念導入</div>
+    <h2 class="slide-title">什麼是防衛機轉：焦慮與自我的角色</h2>
+    <div class="card def-card">
+      <p><b>道德焦慮 moral anxiety</b>：由良知（良心）所知覺到的危險而喚起的焦慮。特徵是不需要別人評斷，個人違反自己心中的道德規律時就會自覺有罪。例如：自己開車撞到人，久久感到後悔。</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><p><b>功能</b>　自我防衛機轉主要在幫助個體克服焦慮，保護因焦慮受到威脅的自我。使用防衛不等於病態行為，大多數人多少都會用到。</p></div>
+      <div class="card"><p><b>問題</b>　只有當防衛機轉變成一個人逃避現實的長期生活方式時，才真正產生問題；若只是保護自己的一種方式，仍有相當價值。</p></div>
+      <div class="card"><p><b>方式</b>　每個人採取的防衛形式各有不同，取決於身心發展的情況與焦慮的程度。</p></div>
+      <div class="card"><p><b>特性</b>　防衛機轉否定或扭曲現實，並且在潛意識層面運作，個人通常無法單靠意識狀態察覺到自己正在使用防衛。</p></div>
+    </div>
+    <div class="note-example" style="border-color:var(--deep);">
+      <span class="tag" style="color:var(--deep);border-color:var(--deep);">補充視角（Corey）</span>
+      <p>自我防衛機轉可幫助個人因應焦慮，保護自我免於被焦慮淹沒。防衛機轉有兩種普遍特性：一是都帶有否認與扭曲現實的性質，二是都在潛意識層面運作。</p>
+    </div>
+    <div class="card" style="border-left:5px solid var(--rust);">
+      <p style="font-weight:700;color:var(--rust-d);">筆記原文思考題（20%）：請比較心理分析和存在主義學派中對焦慮的看法。</p>
+      <p style="font-size:.84rem;color:var(--inkfaint);">這題被安排在「焦慮」講述完畢、「自我防衛機轉」章節開始之前，是常見的申論題型，提醒大家平常可以練習用兩個取向的語言分別描述同一個焦慮現象。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 心智圖 -->
+<section class="slide" data-title="心智圖總覽">
+  <div class="slide-inner">
+    <div class="kicker">心智圖總覽</div>
+    <h2 class="slide-title">十二種防衛機轉．教學分組</h2>
+    <p class="lead" style="font-size:.9rem;">筆記原文中12個機轉是平行條列、沒有正式的高低層次分類。以下的五組分類是為了方便記憶而額外整理的教學輔助，<b>並非教科書原文的分類架構</b>。點選節點可直接跳到該機轉的介紹頁。</p>
+    <div class="mm-wrap">
+      <svg id="mmSvg" viewBox="0 0 900 620" style="width:100%;max-width:760px;"></svg>
+      <div class="legend" id="mmLegend"></div>
+    </div>
+  </div>
+</section>
+
+<div id="mechMount"></div>
+
+<!-- 16 治療目標 -->
+<section class="slide" data-title="治療目標">
+  <div class="slide-inner">
+    <div class="kicker">治療歷程　01</div>
+    <h2 class="slide-title">治療目標</h2>
+    <p class="lead">心理分析治療的目標，不只是解決當下的困擾或學習新行為，而是要深入探索過去、發展出更深的自我了解。佛洛伊德學派的目標有兩個核心方向：第一是把潛意識化為意識，第二是強化自我的功能，讓行為更能依據現實運作，而不是被本能衝動或非理性的罪惡感牽著走。</p>
+    <div class="card" style="border-left:5px solid var(--rust);">
+      <p style="font-weight:700;color:var(--rust-d);">「成功的分析，是對個人人格與性格結構做出重大修正。」</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><p><b>智性了解</b><br>把童年經驗重新建構、討論、詮釋與分析，讓個案在頭腦上理解自己行為的來由。</p></div>
+      <div class="card"><p><b>重新經驗</b><br>教材特別強調，真正的改變不只是「頭腦知道」而已，更重要的是重新去經驗那些和自我了解相關聯的情感與記憶，這個歷程稱為「獲得領悟」。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 治療者角色 -->
+<section class="slide" data-title="治療者的功能與角色">
+  <div class="slide-inner">
+    <div class="kicker">治療歷程　02</div>
+    <h2 class="slide-title">治療者的功能與角色</h2>
+    <div class="card def-card">
+      <p>古典精神分析師採取的立場稱為「<b>空白螢幕</b>」取向（"blank-screen" approach）：治療師保持匿名、很少自我揭露，維持中立感，目的是讓「移情關係」能自然發生。理由是：如果治療師不吐露私人資料，個案對治療師產生的情緒反應，多半就會源自過去生活中重要他人的情感，這些反應正是治療工作最珍貴的素材，教材稱之為「grist for the mill」（可以磨成粉的麥子，意指很有用的原始材料）。</p>
+    </div>
+    <div class="card">
+      <p><b>分析師的功能：</b>協助個案重新獲得去愛、去工作、去玩樂的自由；促成自我覺察、真誠與更有效能的人際關係；幫助個案用比較貼近現實的方式處理焦慮，並對內在衝動與非理性行為多一些掌握。分析師的首要任務，是先和個案建立起穩固的治療同盟，並隨時修補同盟裡受損的地方。</p>
+    </div>
+    <div class="note-example" style="border-color:var(--deep);">
+      <span class="tag" style="color:var(--deep);border-color:var(--deep);">當代補充</span>
+      <p>當代的心理動力取向治療（psychodynamic therapy）已經很少使用長沙發，但仍然保留對移情線索的敏銳觀察，通常晤談次數較少、以面對面方式進行、治療師也較具支持性。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 個案經驗 -->
+<section class="slide" data-title="個案在治療中的經驗">
+  <div class="slide-inner">
+    <div class="kicker">治療歷程　03</div>
+    <h2 class="slide-title">個案在治療中的經驗</h2>
+    <p class="lead">古典精神分析要求個案願意投入密集且長期的治療，通常是三到五年，每週好幾次、每次一小時。在幾次面對面晤談之後，個案會躺在長沙發上進行「自由聯想」，也就是不加篩選、不加監控地說出心裡浮現的任何念頭，這被稱為心理分析的「基本規則」。</p>
+    <div class="card">
+      <p>躺著、看不到治療師的臉，是刻意的安排：一方面鼓勵更深、更不設防的回想，一方面也降低個案因為看得到治療師表情而「投其所好」的反應。這樣的安排，反而會讓帶著強烈投射色彩的退化性移情比較快出現。個案被允許表達任何念頭與感受，不管聽起來多幼稚、多不合邏輯，這種被允許、被包容的經驗，本身就有機會促成正向的成長，同時也會讓內心比較脆弱的部分顯現出來。</p>
+    </div>
+    <div class="card" style="border-left:5px solid var(--rust);">
+      <p style="font-weight:700;color:var(--rust-d);">治療改變需要在一個安全、穩定的「架構」(frame) 中，把舊有的模式真正「徹底修通」，才會發生。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 移情反移情 -->
+<section class="slide" data-title="治療關係：移情與反移情">
+  <div class="slide-inner">
+    <div class="kicker">治療歷程　04</div>
+    <h2 class="slide-title">治療關係：移情與反移情</h2>
+    <div class="grid2">
+      <div class="card def-card">
+        <p><b>移情 transference</b><br>個案把過去生活中對重要他人（常是父母）的情感、態度，甚至幻想，不知不覺地轉移到治療師身上。這些感受裡，藏著個案過去沒有被好好解決、卻在現在生活裡不斷重複出現的心理衝突。隨著情感慢慢被意識到，個案就有機會處理那些過去關係裡的「未竟事宜」（unfinished business）。例如把治療師當成小時候嚴厲、缺乏關愛的父親（負向移情），或對治療師產生依戀（正向移情）。</p>
+      </div>
+      <div class="card" style="border-left:5px solid var(--rust);">
+        <p><b>反移情 countertransference</b><br>治療師對個案也會產生自己的情緒反應，這些反應可能和治療師自己尚未處理的內在衝突有關。當代的理解不只把反移情看成治療師的失誤，而是把它看成治療師對個案「整個人」的全面反應，可能包含煩躁、心疼、想保護、想逃開等各種情緒。如果治療師能覺察並善用這些反應，反移情反而會變成理解個案內心世界的重要工具。</p>
+      </div>
+    </div>
+    <div class="card"><p style="font-weight:700;color:var(--deep);">能不失客觀、也不做出非理性反應，是治療歷程中最重要的能力之一。</p></div>
+  </div>
+</section>
+
+<!-- 20 治療技術 -->
+<section class="slide" data-title="治療技術：自由聯想、詮釋、夢的解析">
+  <div class="slide-inner">
+    <div class="kicker">治療技術　01</div>
+    <h2 class="slide-title">治療技術：自由聯想、詮釋、夢的解析</h2>
+    <div class="card def-card">
+      <p><b>自由聯想 free association</b><br>個案被邀請說出任何浮現腦海的念頭，不論多麼瑣碎、荒謬或難以啟齒，都不先加以篩選。治療師的任務不是被動聽故事，而是找出這些片段之間彼此的關聯，尤其要留意「中斷」或「卡住」的地方，那往往是某種焦慮被觸動的線索。</p>
+    </div>
+    <div class="card def-card">
+      <p><b>詮釋 interpretation</b><br>治療師根據個案已呈現的資料，提出關於行為與感受意義的假設，幫助個案看見自己還沒發現、但已經有能力承受的部分。好的詮釋有三個原則：貼近個案目前的意識覺察程度、從表面現象開始慢慢深入、在碰觸情緒與衝突之前先指出藏在背後的抗拒與防衛。</p>
+    </div>
+    <div class="card def-card">
+      <p><b>夢的解析 dream analysis</b><br>佛洛伊德稱夢是「通往潛意識的大道」。睡夢中防衛作用會減弱，被壓抑的願望、恐懼與需求有機會浮現，但因內容常帶有威脅性，會用偽裝或象徵的方式呈現。夢因此有兩層內容：<b>顯義 manifest content</b>（我們記得的表面情節）與<b>隱義 latent content</b>（藏在底下真正的象徵意義），把隱義轉譯成較不具威脅性的顯義，這個轉換過程稱為「釋夢工作 dream work」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21 抗拒 -->
+<section class="slide" data-title="抗拒：防衛機轉在治療室中的展現">
+  <div class="slide-inner">
+    <div class="kicker">治療技術　02</div>
+    <h2 class="slide-title">抗拒：防衛機轉在治療室中的展現</h2>
+    <p class="lead">抗拒（resistance）是心理分析裡很核心的概念，指任何會阻礙治療進展、讓個案難以看見潛意識素材的現象。白話一點說，抗拒就是個案不願意讓原本被壓抑住的內容，浮現到自己可以察覺的意識層面。</p>
+    <div class="card">
+      <p>佛洛伊德認為，抗拒其實就是一種防衛：它是用來對抗「一旦覺察到被壓抑的衝動與情感，就會出現的難以忍受的焦慮與痛苦」的潛意識歷程。也就是說，抗拒和前面談的十二種防衛機轉，本質上是同一件事的不同展現，只是抗拒特別發生在治療關係裡。在自由聯想或談論夢境時，個案常常會很明顯地「不想」把某些想法、情感或經驗連在一起，這不代表個案不合作，而是個案一方面想改變、一方面又很想留在熟悉的舊模式裡，即使那個舊模式已經帶來很多痛苦。</p>
+    </div>
+    <div class="card" style="border-left:5px solid var(--rust);"><p style="font-weight:700;color:var(--rust-d);">抗拒也是了解個案最有用的線索之一，不是治療的敵人。治療師的任務是先為個案創造一個夠安全的氛圍，讓探索防衛與抗拒本身，變成可以進行的事。</p></div>
+  </div>
+</section>
+
+<!-- 22 移情詮釋+團體 -->
+<section class="slide" data-title="移情的詮釋與徹底處理、團體應用">
+  <div class="slide-inner">
+    <div class="kicker">治療技術　03</div>
+    <h2 class="slide-title">移情的詮釋與徹底處理．團體應用</h2>
+    <div class="card def-card">
+      <p>當治療觸及個案與早期重要他人的關係時，往往會用一種扭曲的方式，投射到當下的治療師身上，這就是移情。移情之所以被視為珍貴的治療材料，是因為它讓個案有機會重新經驗許多原本碰觸不到的感受。透過對移情的詮釋，個案可以看見：自己現在對待治療師的方式，其實跟過去要求重要他人的方式很相似。但光是「看見」還不夠，真正的改變需要<b>「徹底處理」（working-through，也譯作修通）</b>：把童年早期的潛意識題材與防衛方式重新拿出來探索，讓個案真正地在安全的治療關係裡重新經驗並消化這些情感，才能鬆動那些一直以來固著的舊模式。</p>
+    </div>
+    <div class="card">
+      <p><b>團體諮商中的應用</b><br>在團體裡，移情與反移情同樣重要，甚至更加立體。團體中的每個人都可能引發彼此複雜的感受，像是吸引、競爭、憤怒或逃避，這些常常呼應著成員過去對父母、手足、戀人的感受。團體領導者如果能覺察移情、反移情、抗拒，以及成員如何運用防衛機轉來降低焦慮，就更能理解團體裡正在發生的動力，某種程度上，團體正是個人日常生活的縮影。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 23 評價優點 -->
+<section class="slide" data-title="精神分析評價：優點">
+  <div class="slide-inner">
+    <div class="kicker">精神分析評價　01</div>
+    <h2 class="slide-title">精神分析取向的評價：優點</h2>
+    <div class="card"><p><b>1．深入探討焦慮本質</b><br>由於每個人都會受到潛意識動機的影響，這個取向能協助個案深入探討焦慮真正的性質與來源，而不只是處理表面症狀。</p></div>
+    <div class="card"><p><b>2．治療師扮演空白螢幕</b><br>讓治療師避免用教導、評價的方式介入，能更貼近個案內在的動力與幻想。</p></div>
+    <div class="card"><p><b>3．重視反移情的覺察</b><br>透過對反移情的分析，治療師能更清楚自己能力的界線，必要時把特殊個案轉介給更合適的資源。</p></div>
+    <div class="card"><p><b>4．協助卸下病態的防衛行為</b><br>治療目標之一，是幫助個案不再需要依賴會讓生活失衡的防衛方式。</p></div>
+    <div class="card"><p><b>5．培養承受焦慮的能力</b><br>協助個案有勇氣去面對原本不敢面對的經驗，而不是持續迴避。</p></div>
+  </div>
+</section>
+
+<!-- 24 評價限制 -->
+<section class="slide" data-title="精神分析評價：限制">
+  <div class="slide-inner">
+    <div class="kicker">精神分析評價　02</div>
+    <h2 class="slide-title">精神分析取向的評價：限制</h2>
+    <div class="card" style="border-left:5px solid var(--rust);"><p><b>1．過度自我暴露的風險</b><br>治療歷程可能挖掘出過多被壓抑的資料，個案不一定有能力立刻承受。</p></div>
+    <div class="card" style="border-left:5px solid var(--rust);"><p><b>2．過分強調早期經驗（最常被批評）</b><br>太過強調性與早期經驗的影響，但這些內在動力其實很難被清楚驗證。</p></div>
+    <div class="card" style="border-left:5px solid var(--rust);"><p><b>3．時間與經濟成本高</b><br>療程往往費時多年，也因此更適合有時間與資源條件的族群，對多數當事人來說門檻較高。</p></div>
+    <div class="card" style="border-left:5px solid var(--rust);"><p><b>4．研究上不易量化</b><br>獲得的資料不容易量化與統計，心理健康本身也很難有一套客觀的評估標準。</p></div>
+  </div>
+</section>
+
+<!-- 25 易混淆比較 -->
+<section class="slide" data-title="常考重點：易混淆機轉比較">
+  <div class="slide-inner">
+    <div class="kicker">複習與總結　01</div>
+    <h2 class="slide-title">常考重點：易混淆機轉比較</h2>
+    <p class="lead" style="font-size:.86rem;">筆記中沒有標註這類比較提示，以下是依一般諮商所考試常見的易混淆重點額外整理的補充內容，並非逐字取自筆記。</p>
+    <div style="overflow-x:auto;">
+      <table class="cmp">
+        <tr><th>機轉A</th><th>機轉B</th><th>關鍵差異</th></tr>
+        <tr><td>否認 Denial</td><td>壓抑 Repression</td><td>否認是連「事情發生」這件事本身都不承認，運作層次較靠近意識／前意識；壓抑則是把已經知覺到的痛苦內容主動排除到潛意識，是較精緻的一種防衛。</td></tr>
+        <tr><td>投射 Projection</td><td>內射 Introjection</td><td>投射是把自己不能接受的部分丟給別人；內射是把別人（通常是重要他人）的價值觀吞入變成自己的一部分，方向相反。</td></tr>
+        <tr><td>轉移 Displacement</td><td>反向作用 Reaction Formation</td><td>轉移是把情緒的「對象」換掉，例如對老闆生氣卻對家人發脾氣；反向作用是把情緒的「表現方式」換成相反的樣子，例如明明討厭卻表現得格外殷勤。</td></tr>
+        <tr><td>固著 Fixation</td><td>退化 Regression</td><td>固著是「停留」在某個較早的發展階段沒有離開；退化是本來已經發展到後面階段，遇到壓力才「退回」早期階段。</td></tr>
+        <tr><td>合理化 Rationalization</td><td>昇華 Sublimation</td><td>合理化是用一個「說得過去的理由」掩蓋真正的失落，可能扭曲現實；昇華是把原始衝動轉化成社會認可的建設性活動，被視為最成熟正向的防衛。</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 26 綜合測驗 -->
+<section class="slide" data-title="綜合選擇題測驗">
+  <div class="slide-inner">
+    <div class="kicker">複習與總結　02</div>
+    <h2 class="slide-title">綜合選擇題測驗</h2>
+    <div class="card">
+      <div class="q2-progress" id="q2progress">第 1 / 8 題</div>
+      <div class="qz-q" id="q2question" style="font-size:1rem;"></div>
+      <div class="qz-opts" id="q2options"></div>
+      <div class="quiz-fb" id="q2feedback"></div>
+      <button class="tbtn" id="q2nextBtn" style="margin-top:14px;display:none;" onclick="q2next()">下一題 →</button>
+    </div>
+    <div id="q2result">
+      <div class="score" id="q2score"></div>
+      <p id="q2best" style="color:var(--inkfaint);"></p>
+      <button class="restart-btn" onclick="q2restart()">重新測驗</button>
+    </div>
+  </div>
+</section>
+
+<!-- 27 綜合個案演練 -->
+<section class="slide" data-title="綜合個案演練">
+  <div class="slide-inner">
+    <div class="kicker">複習與總結　03</div>
+    <h2 class="slide-title">綜合個案演練：一次晤談中的多重防衛</h2>
+    <p class="lead" style="font-size:.88rem;">情境：小恩（化名）因為感情議題前來晤談，以下是同一次晤談中的一小段對話。請先自己想想每句話比較貼近哪一種防衛機轉，再點開查看解析。</p>
+
+    <details class="qa">
+      <summary>「我們才分開三天而已，我覺得他一定很快就會回來找我，我們之間不可能真的結束。」</summary>
+      <div class="qa-body">個案在分手才三天時，直接不承認分手這件事已經發生。<div class="qa-ans">解析：否認 Denial</div></div>
+    </details>
+
+    <details class="qa">
+      <summary>「其實我覺得，是他心裡一直放不下我，才會用分手來測試我。」</summary>
+      <div class="qa-body">個案把自己還放不下對方的情緒，說成是對方的心理狀態。<div class="qa-ans">解析：投射 Projection</div></div>
+    </details>
+
+    <details class="qa">
+      <summary>心理師問：「你提到這幾天很難入睡，是從什麼時候開始的？」個案：「還好啦，可能只是最近工作比較忙，跟感情的事沒什麼關係。」</summary>
+      <div class="qa-body">個案用另一個說得過去的理由，避開去談論分手帶來的失落。<div class="qa-ans">解析：合理化 Rationalization</div></div>
+    </details>
+
+    <details class="qa">
+      <summary>（語氣異常用力）「我完全沒有難過，我還很替他祝福，希望他以後可以過得很好，我一點都不恨他。」</summary>
+      <div class="qa-body">表現出來的態度和內心可能真正的感受恰好相反，而且用力得不太自然。<div class="qa-ans">解析：反向作用 Reaction Formation</div></div>
+    </details>
+
+    <details class="qa">
+      <summary>（聲音忽然變小，蜷縮在椅子上）「我不知道……我從小遇到事情，都是躲起來等它自己過去的。」</summary>
+      <div class="qa-body">個案在談到脆弱處境時，行為與姿態退回較早期、依賴性較高的樣貌。<div class="qa-ans">解析：退化 Regression</div></div>
+    </details>
+
+    <details class="qa">
+      <summary>（晤談快結束時，語氣忽然變得不耐煩）「你們心理師是不是都要這樣一直逼問？」</summary>
+      <div class="qa-body">個案可能把對前任或其他重要他人的情緒，轉向了眼前比較安全、當下更容易發洩的心理師身上。<div class="qa-ans">解析：轉移（置換）Displacement</div></div>
+    </details>
+  </div>
+</section>
+
+<!-- 28 總結 -->
+<section class="slide" data-title="總結：整章重點回顧">
+  <div class="slide-inner">
+    <div class="kicker">複習與總結　04</div>
+    <h2 class="slide-title">總結：整章重點回顧</h2>
+    <div class="cheat-grid" id="cheatGrid"></div>
+    <div class="card" style="margin-top:16px;">
+      <p><b>治療歷程關鍵詞：</b>空白螢幕、移情／反移情、抗拒即防衛、working-through 徹底處理。</p>
+    </div>
+    <div class="card" style="border-left:5px solid var(--rust);">
+      <p style="font-weight:700;color:var(--rust-d);">核心提醒：壓抑是一切防衛的起點，昇華是Freud認為最正向的機轉，而抗拒，就是防衛機轉在治療室裡最直接的展現。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 29 封底 -->
+<section class="slide" data-title="資料來源">
+  <div class="slide-inner center-slide cover">
+    <div class="kicker">讀書會簡報　完</div>
+    <div class="big serif" style="font-size:1.8rem;">謝謝閱讀</div>
+    <div class="card" style="margin-top:26px;text-align:left;max-width:560px;">
+      <p><b>資料來源</b><br>《輔導原理》p.22-25<br>Gerald Corey《諮商與心理治療的理論與實務》第四章 精神分析治療　p.68, 73-85</p>
+      <p style="margin-top:10px;font-size:.84rem;color:var(--inkfaint);">頁面中依筆記例子改編的對話案例、教學分組心智圖與易混淆比較表，均為補充整理，非逐字取自原筆記，已於各頁標註。</p>
+    </div>
+    <div class="meta">網頁製作日期 2026.08.04</div>
+    <button class="startbtn" onclick="goTo(0)">↺ 回到封面</button>
+  </div>
+</section>
+
+</main>
+
+<div class="navarrows">
+  <button class="arrow-btn" id="prevBtn" onclick="goTo(idx-1)">‹</button>
+  <button class="arrow-btn" id="nextBtn" onclick="goTo(idx+1)">›</button>
+</div>
+
+<div id="outlinePanel">
+  <div class="outline-box">
+    <ul class="outline-list" id="outlineList"></ul>
+  </div>
+  <div style="flex:1;height:100%;" onclick="closeOutline()"></div>
+</div>
+
+<script>
+const GROUP_COLOR = {A:'#1f4a4a',B:'#c1652f',C:'#6b5b95',D:'#3f7d5c',E:'#b08a3e'};
+const GROUP_NAME = {A:'隔離現實類',B:'拉近他人類',C:'發展倒退類',D:'能量轉向類',E:'認知調節類'};
+
+const MECH = [
+{id:'repression',num:1,name:'壓抑',en:'Repression',group:'A',
+ def:'佛洛伊德認為，壓抑是一切心理防衛機制的起點。當某些記憶、想法或感受帶有強烈威脅或痛苦時，自我會把這些內容排除在意識之外，壓入潛意識之中，讓自己不再意識到它們的存在。許多其他防衛機轉，例如投射與合理化，其實都是被壓抑的內容換了一種形式浮現出來，焦慮往往先進入壓抑，才透過其他機轉表現。',
+ ex:'忘記自己的生日，可能顯示自己覺得「自己不重要」。',
+ tScene:'情境：碩一新生小澄，最近總是「忘記」自己生日快到了。',
+ tDia:[['c','其實我沒有很想過生日啦，忘記就忘記，反正也沒什麼特別的。'],['t','你剛剛說「沒什麼特別的」，不過講這句話的時候，聲音好像低了下去。'],['c','（沉默）……我好像真的很少被人記得生日這件事。'],['t','也許不是真的不在意，而是這個念頭讓你不太舒服，所以先被放到一邊去了。']],
+ oScene:'情境：個案每次談到與父親的關係，就會忽然轉移話題。',
+ oDia:[['t','我發現我們已經第三次，只要提到爸爸，你就會說要換話題。'],['c','有嗎？我沒有故意要跳過，我是真的想不太起來要說什麼。'],['t','想不起來，也可能是一種保護自己的方式，讓那段感覺不用被想起來。']],
+ q:{q:'個案在晤談中「想不起來」童年被責罵的細節，但一談到相關話題，身體卻明顯緊繃、情緒起伏很大。這最可能反映哪一種防衛機轉？',opts:['壓抑','否認','投射','昇華'],c:0,
+   fbC:'答對了。把已經知覺到的痛苦內容主動排除到潛意識中，正是壓抑的核心運作，情緒仍在，只是記憶被擋住了。',
+   fbW:'再想想看：這裡的重點是「記憶被排除在意識之外」，而不是拒絕承認事實（否認），也不是把情緒歸咎到別人身上（投射）。'}},
+
+{id:'denial',num:2,name:'否認',en:'Denial',group:'A',
+ def:'面對創傷或難以承受的現實時，個人以視若無睹、拒絕承認的方式來防衛。這通常被認為是最原始、最簡單的一種防衛機轉，運作層次比壓抑更靠近意識與前意識，是用扭曲知覺與想法的方式，讓自己暫時不用面對現實的威脅。',
+ ex:'許多人在被告知親人死亡的那一刻，會有「自己在作夢」的感覺，這是否認的一種反應。',
+ tScene:'情境：個案昨天接到父親驟逝的消息。',
+ tDia:[['c','我一直覺得這件事很不真實，好像只是一場很長的夢，我隨時會醒過來。'],['t','聽起來，你現在的心好像還沒有辦法讓這件事真的發生。'],['c','對，我甚至想打電話給他，問他晚餐要吃什麼。'],['t','先不急著把這件事變成真的，我們可以慢慢地、一點一點地靠近它。']],
+ oScene:'情境：伴侶已明確提出分手，個案仍持續規劃兩人的未來旅行。',
+ oDia:[['c','我們上個月才在討論明年要一起去日本，他不可能真的要分開。'],['t','你提到的計畫，聽起來對你來說還是很真實的一部分。'],['c','因為如果我承認他是認真的，我不知道要怎麼繼續過今天。']],
+ q:{q:'個案的伴侶已明確提出分手，個案卻持續向朋友提起「我們下個月要去的旅行」，彷彿分手沒有發生過。這最可能是哪一種防衛機轉？',opts:['否認','壓抑','反向作用','認同'],c:0,
+   fbC:'答對了。否認的特徵是連「事情已經發生」這個事實本身都不承認，而不只是把痛苦的感受藏起來。',
+   fbW:'再想想：這裡個案並不是忘記發生了什麼（壓抑），而是根本不承認分手這件事已經發生。'}},
+
+{id:'projection',num:3,name:'投射',en:'Projection',group:'B',
+ def:'把自己因超我（良心）作用而無法接受的想法、感受或衝動，歸咎到別人身上，認為是別人具有這些不能被接受的特質，藉由指責別人來隔開自己內在的罪惡感或衝動。',
+ ex:'「我知道你喜歡我，為什麼不肯向我表白」，這種喜歡其實常常是當事人自己投射到對方身上的；許多瘋狂的追星族「覺得自己被明星喜歡」，也常是一種投射。',
+ tScene:'情境：個案近來常說某位同學「討厭他」。',
+ tDia:[['c','我覺得班上那個學姐很討厭我，她每次看我的眼神都怪怪的。'],['t','怪怪的，是什麼樣子的怪？'],['c','就是……很不屑吧，好像覺得我很煩。'],['t','我在想，如果反過來問你，你對這位學姐，自己心裡有沒有一些還沒說出口的感覺？'],['c','（愣住）……其實我一直覺得她很優秀，讓我壓力很大，我可能有點……不太喜歡她。']],
+ oScene:'情境：個案抱怨主管一直在針對他。',
+ oDia:[['t','你提到主管好像處處針對你，可以多說一點，你怎麼發現的？'],['c','他開會的時候常常皺眉頭看我這邊，一定是對我有意見。'],['t','那如果我問，你對主管的表現，心裡有沒有一些不滿或不服氣？'],['c','其實……我一直覺得那個位置應該是我的。']],
+ q:{q:'個案堅稱「同事一直針對我、看不起我」，但從其他資料看來，其實是個案對這位同事一直心懷敵意與競爭感。這最可能是哪一種防衛機轉？',opts:['投射','內射','認同','補償'],c:0,
+   fbC:'答對了。投射就是把自己不能接受的敵意或衝動，歸咎成是對方對自己抱持的態度。',
+   fbW:'再想想：重點是「自己的感受被說成是別人的感受」，方向是由內而外丟出去。'}},
+
+{id:'introjection',num:4,name:'內射',en:'Introjection',group:'B',
+ def:'與投射方向相反，內射是把外在的價值觀、標準吸收進來，成為自己內在的一部分，最常被吸收的是父母或重要他人、社會的價值觀。內射也可能是正向的（如把父母或治療者的正向特質整合進來），也可能是負向的。',
+ ex:'受虐兒童在受虐過程中吸收了施虐者的價值觀，認為「是自己不好才會被這樣對待」，長大後有些人甚至可能變成施虐者；負向的極端例子如集中營囚犯為了因應強烈焦慮，認同侵略者以接受敵方的價值觀。',
+ tScene:'情境：個案從小常被父母說「你什麼都做不好」。',
+ tDia:[['c','這次報告寫得不好，是我本來就是一個做什麼都做不好的人。'],['t','「什麼都做不好的人」，這句話聽起來很熟悉，是你自己會這樣講，還是曾經有人這樣說過你？'],['c','（停頓）……我媽從小就常這樣說我。'],['t','所以這句話，可能不完全是你自己對自己的看法，而是很早就被放進你心裡的一句話。']],
+ oScene:'情境：個案剛結束一段長期諮商，提到自己遇到困難時的因應方式。',
+ oDia:[['c','最近遇到低潮，我會問自己「如果是老師在，她會怎麼看這件事」。'],['t','聽起來你把我們一起討論過的一些角度，慢慢變成你自己的一部分了。'],['c','對，而且感覺不是硬記下來的，是真的變成我自己會這樣想了。']],
+ q:{q:'個案從小被父母不斷批評，長大後即使沒有人在旁邊，仍會反射性地用父母當年的語氣批評自己。這最可能是哪一種防衛機轉？',opts:['內射','投射','認同','反向作用'],c:0,
+   fbC:'答對了。內射是把外在（通常是重要他人）的價值觀整個吸收進來，變成自己內在的一部分，即使對方不在場也會持續運作。',
+   fbW:'再想想：這裡的方向是「把別人的話吸收進來變成自己的」，不是把自己的感受丟給別人（投射）。'}},
+
+{id:'fixation',num:5,name:'固著',en:'Fixation',group:'C',
+ def:'個人停滯在生命中較早的發展階段，不願意或不敢繼續往前發展。造成固著的原因可能是成長過程本身帶來很大的焦慮，或主要照顧者給予過度的照顧，使個人缺乏往下一階段發展的動機或勇氣。',
+ ex:'上小學了還要吃奶的孩子，或是過分依賴的孩子，都是以固著防衛自我的例子。',
+ tScene:'情境：個案是大學生，提到自己很難獨立做決定。',
+ tDia:[['c','其實我到現在買什麼東西都要傳照片給媽媽看她同意才敢買。'],['t','聽起來，做決定這件事，你好像還沒有真的「帶著自己的判斷」往前走。'],['c','對，我很怕自己決定錯了，好像只要有媽媽在，我就可以不用長大。']],
+ oScene:'情境：個案雖已出社會工作，但仍維持青少年時期的作息與依賴模式，對「自己要負責」感到強烈焦慮。',
+ oDia:[['t','你提到換工作這件事想了很久，是什麼讓這個決定特別難？'],['c','因為一旦換了工作，我就要真的自己負責任了，現在這樣至少爸媽還會幫我兜底。'],['t','聽起來，留在現在這個階段，好像比往前走要安全一些。']],
+ q:{q:'一名已經上小學的孩子，仍堅持要用奶瓶喝水才願意入睡，家長怎麼引導都無法改變。這最可能反映哪一種防衛機轉？',opts:['固著','退化','反向作用','補償'],c:0,
+   fbC:'答對了。固著是「停留」在早期發展階段沒有離開，和退化「本來已經往前發展、後來才退回去」不同。',
+   fbW:'再想想：固著和退化很像，差別在於這個孩子是「一直沒有離開」這個階段，而不是「本來已經長大、後來才退回去」。'}},
+
+{id:'regression',num:6,name:'退化',en:'Regression',group:'C',
+ def:'個人因遇到重大事件或挫折，整個人的狀態退回到先前已經跨越過的發展階段，那個階段通常責任與要求都比較少。有固著經驗的人，遇到挫折情境時特別容易使用退化。退化可分兩類：一種是行為上退回較小兒的行為型態，另一種是客體關係理論所強調的，由憂鬱時期退回自戀時期的內在狀態改變。',
+ ex:'五歲老大看到母親生了老二，自己失去母親的注意，斷奶已久的他重新拿起奶瓶、躺進搖籃，恢復到兩歲的樣子。',
+ tScene:'情境：一位五歲男孩，弟弟出生後開始出現退化行為。',
+ tDia:[['c','（弟弟出生前已能自己吃飯，現在卻說）我不要自己吃，媽媽餵我，我還要奶瓶。'],['t','（對父母說明）哥哥現在的行為，很像是在說「我也還是需要被特別照顧的小小孩」，這是遇到弟弟出生這個重大改變時，很常見的退化反應。']],
+ oScene:'情境：成人個案在談到重大失落經驗時，說話語氣與姿態忽然變得像個孩子。',
+ oDia:[['c','（蜷縮在椅子上，聲音變小）我不知道……我不想長大要面對這些事。'],['t','我注意到你現在講話的樣子，好像變回了很小的時候。'],['c','（小聲）因為那個時候，好像什麼都不用我自己扛。']],
+ q:{q:'弟弟出生後，原本已經能自己吃飯、睡覺的五歲哥哥，忽然又開始吵著要奶瓶、要人餵。這最可能是哪一種防衛機轉？',opts:['退化','固著','否認','轉移'],c:0,
+   fbC:'答對了。哥哥原本已經發展到不需要奶瓶的階段，是遇到弟弟出生的重大改變後才「退回」早期階段，這正是退化。',
+   fbW:'再想想：固著是「一直沒有離開」某個階段，這裡哥哥是「本來已經長大、後來才退回去」，兩者不同。'}},
+
+{id:'rationalization',num:7,name:'合理化',en:'Rationalization',group:'E',
+ def:'個人用一個自己比較能接受的理由來解釋一件事，目的是掩飾真正受傷害的感覺或痛苦，讓自己不用面對太大的挫折與打擊。這些理由對個人有撫慰作用，但也可能扭曲了現實，讓人看不清真相。',
+ ex:'阿光面試工作沒有被錄取時，告訴自己「可能是有人被內定了」，這個理由讓他不必面對被拒絕的痛苦，但也可能扭曲了真實的狀況。',
+ tScene:'情境：個案剛得知申請的實習機會沒有通過。',
+ tDia:[['c','沒關係啦，那個機構聽說內部本來就有屬意的人選了，我進去也是陪榜的。'],['t','聽起來你很快就找到一個說法，讓這件事沒有那麼難受。'],['c','不然要怎麼辦，總不能一直難過吧。'],['t','這個說法會不會也讓你比較不容易去看，自己其實很想要這個機會、也很在意結果？']],
+ oScene:'情境：個案的伴侶提出分手，個案很快為對方找理由開脫。',
+ oDia:[['c','他會提分手，一定是最近工作壓力太大，不是真的不愛我了。'],['t','這個解釋，好像可以讓你暫時不用去面對「他可能是真的想結束」這件事。'],['c','如果不這樣想，我真的不知道要怎麼撐過這幾天。']],
+ q:{q:'個案面試沒被錄取，馬上說「反正那間公司文化聽起來也不太適合我，我本來就沒有很想去」。這最可能是哪一種防衛機轉？',opts:['合理化','昇華','反向作用','內射'],c:0,
+   fbC:'答對了。合理化是為受挫的結果找一個「說得過去」的理由，藉此掩蓋真正的失落感受。',
+   fbW:'再想想：重點是「找一個能接受的理由來解釋失落」，而不是把衝動轉化成建設性活動（昇華）。'}},
+
+{id:'sublimation',num:8,name:'昇華',en:'Sublimation',group:'D',
+ def:'佛洛伊德認為昇華是最正向的一種防衛機制，也是文明得以發展的來源之一。個人將內在的性或攻擊能量，轉化為一種較被社會接受的方式表現出來，例如藝術創作或競賽，把本我原始的衝動轉化為建設性的成果。',
+ ex:'一位藝術家將性能量轉化為創作，持續在畫布上作畫，透過創作來表現與消化自己的能量。',
+ tScene:'情境：個案提到自己最近開始固定去打拳擊。',
+ tDia:[['c','最近工作壓力很大，常常很想罵人，後來我開始去打拳擊，打完會覺得舒服很多。'],['t','聽起來，你找到一個地方，可以讓那些很衝、很想發洩的感覺有地方去。'],['c','對，而且打完之後反而比較不會想跟同事吵架了。']],
+ oScene:'情境：個案在青少年時期經歷家庭衝突，長大後成為關注家庭議題的社工。',
+ oDia:[['t','你提到會特別想投入家庭暴力防治的工作，這個選擇對你來說有什麼意義？'],['c','我自己小時候家裡也不平靜，以前只能默默承受，現在好像可以用另一種方式，把那些能量放在幫助別人上面。']],
+ q:{q:'個案發現自己壓力大時很容易有攻擊性的衝動，於是開始固定練習拳擊，並漸漸從中獲得成就感與情緒的出口。這最可能是哪一種防衛機轉？',opts:['昇華','轉移','反向作用','補償'],c:0,
+   fbC:'答對了。昇華是把原始的性或攻擊能量，轉化成社會可以接受、甚至讚賞的建設性活動，被認為是較成熟正向的防衛。',
+   fbW:'再想想：昇華的重點是「能量被轉化成建設性、被社會接受的形式」，不只是把情緒發洩到另一個對象上（轉移）。'}},
+
+{id:'displacement',num:9,name:'轉移（置換）',en:'Displacement',group:'D',
+ def:'個人對某個對象有想發洩情緒的衝動，但因為害怕對方的威脅或勢力而不敢直接發洩，於是將情緒轉向比較安全的對象。',
+ ex:'原想罵老闆洩恨的員工，因害怕老闆的權威而不敢發洩，回家後轉向對太太或其他較不具威脅性的對象出氣；教材中也提到被上司威嚇的員工，回家對小孩發脾氣。',
+ tScene:'情境：個案在公司被主管當眾責罵，回家後對家人發脾氣。',
+ tDia:[['c','我昨天在公司被主管罵得很難聽，結果晚上回家看到我兒子把玩具亂丟，我整個火都上來了，罵得比平常兇很多。'],['t','聽起來，昨天真正讓你生氣的，好像不完全是玩具亂丟這件事。'],['c','對……我後來也覺得，我對兒子是不是太兇了。'],['t','那份對主管的憤怒，好像找不到安全的地方發洩，最後轉到了比較安全的兒子身上。']],
+ oScene:'情境：個案在治療關係中，把對母親的憤怒轉移到心理師身上。',
+ oDia:[['c','（語氣忽然變得不耐煩）你怎麼又問這個，你每次都要一直挖我小時候的事！'],['t','我聽到你現在對我有些不耐煩，我在想，這個感覺，有沒有讓你想起跟誰之間也有過類似的感覺？'],['c','（愣了一下）……其實比較像是我媽，她以前也總是一直追問我。']],
+ q:{q:'個案在公司被主管責罵後不敢反駁，回家後卻對明明沒犯什麼大錯的孩子發了很大的脾氣。這最可能是哪一種防衛機轉？',opts:['轉移（置換）','反向作用','投射','昇華'],c:0,
+   fbC:'答對了。轉移是把對某個較具威脅性對象的情緒，轉向比較安全、不會反擊的對象身上發洩。',
+   fbW:'再想想：重點是「情緒的對象被換掉了」，而不是把情緒表現成完全相反的樣子（反向作用）。'}},
+
+{id:'reaction',num:10,name:'反向作用',en:'Reaction Formation',group:'E',
+ def:'意識上的態度與行為，和潛意識的慾望完全相反的防衛機制。當一個人受到內在複雜、難以接受的情緒影響時，為了掩飾真正的意圖，反而在行為或態度上表現出相反的樣子，常見的形式是用過度的慈愛掩蓋怨恨、用過度優雅掩蓋反感、用過度仁慈掩蓋殘忍的衝動。',
+ ex:'一個愛慕某男孩的女孩，因為內在「既期待又怕受傷害」的感覺，反而採取拒絕、疏離對方的極端相反行為。',
+ tScene:'情境：個案提到自己對某位同學總是特別嚴厲。',
+ tDia:[['c','班上那個學妹每次來找我，我都會刻意對她很兇，叫她自己想辦法。'],['t','你對她特別嚴厲，可以說說看，她身上有什麼特別讓你有反應的地方嗎？'],['c','其實……她跟我很像，我以前也是那樣笨手笨腳的，我好像看她就會想到自己。'],['t','也許對她嚴厲的背後，藏著一些你自己也需要被溫柔對待的部分。']],
+ oScene:'情境：個案的手足剛出生重病住院，個案在家人面前表現得異常開朗體貼。',
+ oDia:[['c','我完全沒有生氣或難過，家裡現在很亂，我要當那個最貼心、最不讓大家操心的人。'],['t','聽你這樣說，好像完全沒有留一點空間給自己的不安或委屈。'],['c','（眼眶忽然紅了）……我不知道，可能我其實很怕大家都在照顧她，沒有人記得我也需要人擔心。']],
+ q:{q:'個案表示自己對前任「完全沒有恨意，甚至還很替他祝福、常常主動幫他說好話」，但語氣異常用力、近乎表演。這最可能是哪一種防衛機轉？',opts:['反向作用','合理化','認同','昇華'],c:0,
+   fbC:'答對了。反向作用是用一種和內心真實感受完全相反、甚至過度的態度來掩飾難以接受的情緒。',
+   fbW:'再想想：重點是「表現出來的態度和內心真正的感受恰好相反」，而不是找理由解釋（合理化）。'}},
+
+{id:'identification',num:11,name:'認同',en:'Identification',group:'B',
+ def:'在態度上模仿自己所仰慕的人，藉此提升自我價值感。雖然無法真正達到對方的成就，但透過認同對方的態度或觀點，可以讓自己內在未竟的渴望得到一定程度的紓解。認同的對象可以是各種不同類型的人，從明星到重要他人都可能。',
+ ex:'明星代言的廣告正是利用這個心理機制，消費者透過使用同款產品，認同並「成為明星」的渴望因此獲得紓解。',
+ tScene:'情境：個案提到自己最近開始很認真健身、模仿一位很崇拜的教練的生活方式。',
+ tDia:[['c','我最近每天都照著我崇拜的那位健身教練的作息在過生活，連講話語氣都會不小心學他。'],['t','他身上有什麼特質，是你特別想要靠近或擁有的？'],['c','他看起來很有自信、很篤定，我覺得只要我變得跟他一樣，我也可以不用再那麼焦慮。']],
+ oScene:'情境：個案剛升上碩一，提到自己非常認同某位資深督導的專業風格。',
+ oDia:[['c','我覺得督導講話的方式很讓人安心，我最近開玩笑時也發現自己開始用很像她的方式在回應個案。'],['t','聽起來，督導身上有一種你也很渴望擁有的穩定感。'],['c','對，可能是我自己還不太確定要成為什麼樣的心理師，所以先靠近她一點，會比較安心。']],
+ q:{q:'個案模仿自己非常崇拜的一位老師的言行舉止，並表示「只要我變得像她，我就會覺得自己比較有價值」。這最可能是哪一種防衛機轉？',opts:['認同','內射','投射','補償'],c:0,
+   fbC:'答對了。認同是透過模仿仰慕對象的態度或成就，來提升自我價值感、紓解未竟的渴望。',
+   fbW:'再想想：認同和內射很接近，但認同更強調「模仿仰慕對象以提升自我價值」，內射則是把外在價值觀整個吸收變成自己的一部分。'}},
+
+{id:'compensation',num:12,name:'補償',en:'Compensation',group:'E',
+ def:'對自己知覺到的弱點善加偽裝，或發展某些正向特質來彌補自身的缺陷。這個機轉具有導正適應的價值，常見的心理姿態是「不要只看到我的弱點，也要看到我的成就」。',
+ ex:'這是表4.1中唯一只在此來源出現的機轉，教材強調它是用發展正向特質來彌補知覺到的弱點，具有適應價值。',
+ tScene:'情境：個案自小因學業成績不理想而自卑，後來在運動方面投入大量心力。',
+ tDia:[['c','我從小功課就不好，一直被說是笨小孩，後來我拚命練田徑，現在是校隊主將。'],['t','田徑對你來說，除了喜歡之外，好像也承接了一些別的東西。'],['c','對，至少在跑道上，沒有人可以再說我什麼都不會。']],
+ oScene:'情境：個案在人際關係中容易自卑，轉而在工作表現上要求自己十分完美。',
+ oDia:[['t','你提到只要工作有一點小疏失，就會很自責很久，這份要求好像特別高。'],['c','因為工作是我唯一有把握的地方，如果連這個都做不好，我真的不知道自己還有什麼值得被看見的。']],
+ q:{q:'個案從小因為外表被同儕嘲笑而自卑，後來將大量心力投入課業，成績優異，並表示「至少在這件事上，沒有人能小看我」。這最可能是哪一種防衛機轉？',opts:['補償','昇華','反向作用','固著'],c:0,
+   fbC:'答對了。補償是把知覺到的弱點，透過發展另一項正向特質來彌補，藉此重新獲得自我價值感。',
+   fbW:'再想想：補償的重點是「用另一項成就彌補自己的弱點」，和把攻擊／性衝動轉化為建設性活動的昇華不同。'}}
+];
+
+const JUMP = {};
+MECH.forEach((m,i)=>{JUMP[m.id]=4+i;});
+
+function dialogueHTML(arr){
+  return arr.map(([who,text])=>{
+    const cls = who==='t' ? 'msg me' : 'msg';
+    const label = who==='t' ? '心理師' : '個案';
+    return '<div class="'+cls+'"><span class="who">'+label+'</span>'+text+'</div>';
+  }).join('');
+}
+
+function mechSlideHTML(m,i){
+  const gName = GROUP_NAME[m.group];
+  const optsHTML = m.q.opts.map((o,idx)=>'<button class="quiz-opt" data-idx="'+idx+'">'+o+'</button>').join('');
+  return ''+
+  '<div class="kicker">防衛機轉　'+(i+1)+' / 12　･　'+gName+'</div>'+
+  '<h2 class="slide-title">'+m.num+'. '+m.name+' <span class="en">'+m.en+'</span></h2>'+
+  '<div class="card def-card"><p>'+m.def+'</p></div>'+
+  '<div class="note-example"><span class="tag">筆記例子</span><p>'+m.ex+'</p></div>'+
+  '<div class="dialogue-grid">'+
+    '<div class="dia-card dia-teacher"><div class="dia-tag">教材例子改編</div><div class="dia-scene">'+m.tScene+'</div>'+dialogueHTML(m.tDia)+'</div>'+
+    '<div class="dia-card dia-original"><div class="dia-tag">情境延伸設計</div><div class="dia-scene">'+m.oScene+'</div>'+dialogueHTML(m.oDia)+'</div>'+
+  '</div>'+
+  '<div class="quiz-box" data-correct="'+m.q.c+'" data-fbcorrect="'+m.q.fbC.replace(/"/g,'&quot;')+'" data-fbwrong="'+m.q.fbW.replace(/"/g,'&quot;')+'">'+
+    '<div class="qz-tag">隨堂快速自我檢查</div>'+
+    '<div class="qz-q">'+m.q.q+'</div>'+
+    '<div class="qz-opts">'+optsHTML+'</div>'+
+    '<div class="quiz-fb"></div>'+
+  '</div>';
+}
+
+// build mechanism slides
+const mount = document.getElementById('mechMount');
+const frag = document.createDocumentFragment();
+MECH.forEach((m,i)=>{
+  const sec = document.createElement('section');
+  sec.className='slide';
+  sec.dataset.title = m.num+'. '+m.name+'（'+m.en+'）';
+  const inner = document.createElement('div');
+  inner.className='slide-inner';
+  inner.innerHTML = mechSlideHTML(m,i);
+  sec.appendChild(inner);
+  frag.appendChild(sec);
+});
+mount.replaceWith(frag);
+
+// build mindmap
+(function(){
+  const order = ['repression','denial','projection','introjection','identification','fixation','regression','sublimation','displacement','rationalization','reaction','compensation'];
+  const byId = {}; MECH.forEach(m=>byId[m.id]=m);
+  const svg = document.getElementById('mmSvg');
+  const cx=450, cy=310, R=225;
+  let html = '';
+  html += '<circle cx="'+cx+'" cy="'+cy+'" r="72" fill="#1f4a4a"></circle>';
+  html += '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">防衛機轉</text>';
+  html += '<text x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" fill="#dfeee9" font-size="11">Defense Mechanisms</text>';
+  order.forEach((id,i)=>{
+    const m = byId[id];
+    const ang = (-90 + i*(360/12)) * Math.PI/180;
+    const x = cx + R*Math.cos(ang);
+    const y = cy + R*Math.sin(ang);
+    const col = GROUP_COLOR[m.group];
+    html += '<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="'+col+'" stroke-width="2" opacity=".45"></line>';
+    html += '<g class="mm-node" data-jump="'+JUMP[id]+'">'+
+      '<circle cx="'+x+'" cy="'+y+'" r="48" fill="'+col+'"></circle>'+
+      '<text x="'+x+'" y="'+(y-1)+'" text-anchor="middle" fill="#fff" font-size="13">'+m.name+'</text>'+
+      '<text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="#ffffffcc" font-size="9">'+m.en+'</text>'+
+    '</g>';
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll('.mm-node').forEach(g=>{
+    g.addEventListener('click',()=>goTo(parseInt(g.dataset.jump)));
+  });
+  const legend = document.getElementById('mmLegend');
+  legend.innerHTML = Object.keys(GROUP_NAME).map(k=>
+    '<div class="legend-item"><span class="legend-dot" style="background:'+GROUP_COLOR[k]+';"></span>'+GROUP_NAME[k]+'</div>'
+  ).join('');
+})();
+
+// cheat sheet
+(function(){
+  const grid = document.getElementById('cheatGrid');
+  grid.innerHTML = MECH.map(m=>
+    '<div class="cheat-item"><b>'+m.num+'. '+m.name+' <span style="font-weight:400;font-size:.72rem;color:var(--inkfaint);">'+m.en+'</span></b><span>'+GROUP_NAME[m.group]+'</span></div>'
+  ).join('');
+})();
+
+// ===== deck engine =====
+const SLIDES = Array.from(document.querySelectorAll('#deck .slide'));
+const total = SLIDES.length;
+let idx = 0;
+
+const SECTIONS = [
+  {title:'開場', from:0},
+  {title:'概念與心智圖', from:2},
+  {title:'十二種防衛機轉', from:4},
+  {title:'治療歷程與關係', from:16},
+  {title:'治療技術與抗拒', from:20},
+  {title:'精神分析評價', from:23},
+  {title:'複習與總結', from:25}
+];
+
+function currentSection(i){
+  let s = SECTIONS[0];
+  for(const sec of SECTIONS){ if(i>=sec.from) s=sec; }
+  return s;
+}
+
+function goTo(i){
+  i = Math.max(0, Math.min(total-1, i));
+  SLIDES[idx].classList.remove('active');
+  idx = i;
+  SLIDES[idx].classList.add('active');
+  const inner = SLIDES[idx].querySelector('.slide-inner');
+  if(inner) inner.scrollTop = 0;
+  document.getElementById('bar').style.width = ((idx+1)/total*100)+'%';
+  document.getElementById('pagecount').textContent = (idx+1)+' / '+total;
+  document.getElementById('prevBtn').disabled = idx===0;
+  document.getElementById('nextBtn').disabled = idx===total-1;
+  updateSecnav();
+  closeOutline();
+}
+
+function updateSecnav(){
+  const cur = currentSection(idx);
+  document.querySelectorAll('#secnav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.title===cur.title);
+  });
+}
+
+// build secnav dots
+(function(){
+  const nav = document.getElementById('secnav');
+  nav.innerHTML = SECTIONS.map(s=>
+    '<button data-title="'+s.title+'" data-from="'+s.from+'"><span class="lbl">'+s.title+'</span></button>'
+  ).join('');
+  nav.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click',()=>goTo(parseInt(b.dataset.from)));
+  });
+})();
+
+// outline panel
+function buildOutline(){
+  const list = document.getElementById('outlineList');
+  let html = '';
+  let lastSec = null;
+  SLIDES.forEach((s,i)=>{
+    const sec = currentSection(i);
+    if(sec.title !== lastSec){ html += '<li class="outline-sec">'+sec.title+'</li>'; lastSec = sec.title; }
+    const t = s.dataset.title || ('第'+(i+1)+'頁');
+    html += '<li class="outline-item" data-i="'+i+'"><span class="num">'+(i+1)+'</span><span class="ttl">'+t+'</span></li>';
+  });
+  list.innerHTML = html;
+  list.querySelectorAll('.outline-item').forEach(el=>{
+    el.addEventListener('click',()=>goTo(parseInt(el.dataset.i)));
+  });
+}
+function openOutline(){ document.getElementById('outlinePanel').classList.add('open'); }
+function closeOutline(){ document.getElementById('outlinePanel').classList.remove('open'); }
+document.getElementById('outlineBtn').addEventListener('click', openOutline);
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' || e.key==='PageDown' || e.key===' '){ e.preventDefault(); goTo(idx+1); }
+  else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); goTo(idx-1); }
+  else if(e.key==='Escape'){ closeOutline(); }
+});
+
+// mini quiz delegation
+document.getElementById('deck').addEventListener('click', e=>{
+  const btn = e.target.closest('.quiz-opt');
+  if(!btn) return;
+  const box = btn.closest('.quiz-box');
+  if(!box || box.classList.contains('answered')) return;
+  box.classList.add('answered');
+  const correct = parseInt(box.dataset.correct);
+  const opts = Array.from(box.querySelectorAll('.quiz-opt'));
+  const chosen = parseInt(btn.dataset.idx);
+  const fb = box.querySelector('.quiz-fb');
+  if(chosen===correct){
+    btn.classList.add('good');
+    fb.textContent = box.dataset.fbcorrect;
+    fb.classList.add('good');
+  } else {
+    btn.classList.add('bad','shake');
+    opts[correct].classList.add('good');
+    fb.textContent = box.dataset.fbwrong;
+    fb.classList.add('bad');
+  }
+  fb.classList.add('show');
+});
+
+// ===== comprehensive quiz =====
+const QUIZ2 = [
+  {q:'個案想不起童年被責罵的細節，但只要一談到相關話題，情緒反應就特別大。這最可能是哪一種防衛機轉？',opts:['壓抑','否認','投射','認同'],c:0,fb:'壓抑是把已知覺到的痛苦內容主動排除到潛意識，情緒的痕跡仍在，只是記憶被擋住了。'},
+  {q:'個案得知親人過世後，反覆說「感覺像在作夢，一定是假的」。這最可能是哪一種防衛機轉？',opts:['否認','壓抑','退化','補償'],c:0,fb:'否認是連事情已經發生這件事本身都不承認，是較原始、貼近意識層面的防衛。'},
+  {q:'個案堅稱「其實是他討厭我，不是我討厭他」，但從其他資料看來，其實是個案自己對對方一直懷有敵意。這最可能是哪一種防衛機轉？',opts:['投射','內射','昇華','固著'],c:0,fb:'投射是把自己不能接受的感受，說成是別人對自己抱持的態度。'},
+  {q:'個案對重要他人明明心懷怨恨，卻表現出過度的體貼與讚美，語氣用力得不太自然。這最可能是哪一種防衛機轉？',opts:['反向作用','合理化','轉移','認同'],c:0,fb:'反向作用是用和內心真實感受完全相反、甚至過度的態度來掩飾難以接受的情緒。'},
+  {q:'成人個案談到失落經驗時，忽然像小孩一樣蜷縮在椅子上、聲音變小。這最可能是哪一種防衛機轉？',opts:['退化','固著','否認','昇華'],c:0,fb:'退化是本來已經發展到後面階段，遇到重大壓力時才「退回」較早、責任較少的階段。'},
+  {q:'個案沒錄取一份工作，馬上說「一定是有人被內定了，反正我也沒那麼想要那份工作」。這最可能是哪一種防衛機轉？',opts:['合理化','昇華','補償','內射'],c:0,fb:'合理化是為受挫的結果找一個說得過去的理由，藉此掩蓋真正的失落。'},
+  {q:'治療師發現自己對某位個案有強烈的煩躁情緒，覺察後發現這股情緒其實和自己過去未解決的衝突有關。這種現象稱為什麼？',opts:['反移情','移情','抗拒','認同'],c:0,fb:'反移情是治療師對個案產生的情緒反應，可能和治療師自己尚未處理的內在衝突有關。'},
+  {q:'個案在自由聯想中，只要一提到父親就會忽然想換話題，難以把相關的想法連結在一起。這種現象在心理分析中稱為什麼？',opts:['抗拒','否認','昇華','退化'],c:0,fb:'抗拒是任何阻礙治療進展、讓個案難以看見潛意識素材的現象，本質上也是一種防衛。'}
+];
+let q2i=0, q2score=0;
+
+function q2render(){
+  document.getElementById('q2result').classList.remove('show');
+  document.getElementById('q2progress').textContent = '第 '+(q2i+1)+' / '+QUIZ2.length+' 題';
+  const item = QUIZ2[q2i];
+  document.getElementById('q2question').textContent = item.q;
+  const optsWrap = document.getElementById('q2options');
+  optsWrap.innerHTML = item.opts.map((o,idx)=>'<button class="quiz-opt" onclick="q2answer('+idx+')">'+o+'</button>').join('');
+  const fb = document.getElementById('q2feedback');
+  fb.className='quiz-fb'; fb.textContent='';
+  document.getElementById('q2nextBtn').style.display='none';
+}
+function q2answer(idx){
+  const item = QUIZ2[q2i];
+  const opts = Array.from(document.getElementById('q2options').children);
+  opts.forEach(b=>b.onclick=null);
+  const fb = document.getElementById('q2feedback');
+  if(idx===item.c){
+    opts[idx].classList.add('good');
+    q2score++;
+    fb.classList.add('good','show');
+  } else {
+    opts[idx].classList.add('bad','shake');
+    opts[item.c].classList.add('good');
+    fb.classList.add('bad','show');
+  }
+  fb.textContent = item.fb;
+  document.getElementById('q2nextBtn').style.display='inline-block';
+  document.getElementById('q2nextBtn').textContent = (q2i===QUIZ2.length-1) ? '看結果 →' : '下一題 →';
+}
+function q2next(){
+  q2i++;
+  if(q2i>=QUIZ2.length){ q2finish(); return; }
+  q2render();
+}
+function q2finish(){
+  document.getElementById('q2result').classList.add('show');
+  document.getElementById('q2score').textContent = q2score+' / '+QUIZ2.length;
+  let best = parseInt(localStorage.getItem('dm-quiz-best')||'0');
+  if(q2score>best){ best=q2score; localStorage.setItem('dm-quiz-best', String(best)); }
+  document.getElementById('q2best').textContent = '歷史最佳成績：'+best+' / '+QUIZ2.length;
+}
+function q2restart(){ q2i=0; q2score=0; q2render(); }
+
+// init
+q2render();
+buildOutline();
+goTo(0);
+</script>
+</body>
+</html>
